@@ -5,9 +5,15 @@ on:
     branches:
       - arena/d417fbaa-espada-de-fogo
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publicar o JAR como release v1.0.0'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
