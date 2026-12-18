@@ -24,7 +24,7 @@ public class EspadaDeFogoItem extends SwordItem {
                     ModEffects.QUEIMADURA_DURATION_TICKS,
                     0,
                     false,
-                    true,
+                    false,
                     true
             ));
 
