@@ -1,5 +1,6 @@
 package com.espadadefogo;
 
+import com.espadadefogo.effect.ModEffects;
 import com.espadadefogo.item.ModItems;
 import com.espadadefogo.tab.ModCreativeTabs;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -12,6 +13,7 @@ public final class EspadaDeFogoMod {
 
     public EspadaDeFogoMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModEffects.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
     }

@@ -5,8 +5,8 @@ Mod para **Minecraft Java 1.20.1 com Forge 47.2.0**.
 Adiciona a **Espada de Fogo**, uma espada baseada em netherite que:
 
 - causa o dano normal de uma espada de netherite;
-- incendia o inimigo por 5 segundos ao acertar;
-- emite partículas de fogo no alvo;
+- aplica o efeito personalizado **Queimadura** por 5 segundos ao acertar;
+- causa 2 pontos de dano mágico a cada 40 ticks, com partículas discretas;
 - é resistente ao fogo e aparece em um Creative Tab próprio.
 
 ## Como obter a espada

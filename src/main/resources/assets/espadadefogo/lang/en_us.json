@@ -1,4 +1,5 @@
 {
   "item.espadadefogo.espada_de_fogo": "Fire Sword",
-  "itemGroup.espadadefogo.main": "Espada de Fogo"
+  "itemGroup.espadadefogo.main": "Espada de Fogo",
+  "effect.espadadefogo.queimadura": "Burn"
 }
