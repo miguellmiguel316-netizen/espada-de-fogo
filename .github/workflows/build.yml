@@ -41,3 +41,19 @@ jobs:
           name: espada-de-fogo-${{ github.run_number }}
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Publish release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p release
+          cp build/libs/espada-de-fogo-1.0.0.jar release/
+          if gh release view v1.0.0 > /dev/null 2>&1; then
+            gh release upload v1.0.0 release/espada-de-fogo-1.0.0.jar --clobber
+          else
+            gh release create v1.0.0 release/espada-de-fogo-1.0.0.jar \
+              --target "$GITHUB_SHA" \
+              --title "Espada de Fogo v1.0.0" \
+              --notes "Mod Espada de Fogo para Minecraft 1.20.1 / Forge 47.2.0."
+          fi
