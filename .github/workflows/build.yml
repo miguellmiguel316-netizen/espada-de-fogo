@@ -27,11 +27,11 @@ jobs:
       - name: Build mod
         run: |
           set +e
-          ./gradlew build --no-daemon --stacktrace > /tmp/espada-gradle.log 2>&1
+          ./gradlew build --no-daemon --console=plain > /tmp/espada-gradle.log 2>&1
           status=$?
           cat /tmp/espada-gradle.log
           if [ "$status" -ne 0 ]; then
-            tail -n 40 /tmp/espada-gradle.log | sed 's/^/::error::/'
+            grep -E -i 'FAILURE:|What went wrong|Could not|Caused by:|error:|Exception|Plugin .*not found|Failed' /tmp/espada-gradle.log | head -n 20 | sed 's/^/::error::/'
           fi
           exit "$status"
 
