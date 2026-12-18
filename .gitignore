@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+
+# Minecraft runs
+run/
+run-data/
+
+# IDEs
+.idea/
+out/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+bin/
+*.launch
+
+# OS
+.DS_Store
