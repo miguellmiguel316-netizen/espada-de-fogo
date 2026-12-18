@@ -49,7 +49,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish release
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true }}
+        if: ${{ success() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true)) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
